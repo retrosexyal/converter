@@ -4,13 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import ResultModal from "../ResultModal";
 import { DICTIONARY } from "@/dictionary";
 import { OutFormat, UploadFormProps } from "./models";
-import { convertFilesInBrowser } from "@/lib/clientImageConverter";
+import { convertFilesInBrowser, supportsBrowserOutput } from "@/lib/clientImageConverter";
+import { UPLOAD_COPY } from "@/lib/uploadCopy";
 import {
   ALLOWED_IN,
   ALLOWED_IN_EXT,
   ALLOWED_IN_MIME,
   MAX_FILE_SIZE_MB,
   MAX_FILES,
+  ALLOWED_OUT_FORMAT,
 } from "@/constants";
 
 const QUALITY_FORMATS = new Set(["jpeg", "webp", "avif"]);
@@ -62,6 +64,7 @@ export default function UploadForm({
   hideFormatSelect = false,
   title,
 }: UploadFormProps) {
+  const copy = UPLOAD_COPY[locale];
   const {
     uploadForm: {
       blockTitle,
@@ -92,6 +95,16 @@ export default function UploadForm({
   const [downloadName, setDownloadName] = useState<string>("");
 
   const [showModal, setShowModal] = useState(false);
+  const [supportedOutputs, setSupportedOutputs] = useState<Set<string> | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all(ALLOWED_OUT_FORMAT.map(async (output) => ({ output, supported: await supportsBrowserOutput(output) })))
+      .then((results) => {
+        if (active) setSupportedOutputs(new Set(results.filter((result) => result.supported).map((result) => result.output)));
+      });
+    return () => { active = false; };
+  }, []);
 
   const accept = useMemo(() => ALLOWED_IN.join(","), []);
 
@@ -119,7 +132,7 @@ export default function UploadForm({
     setResultBlob(null);
 
     if (list.length > MAX_FILES) {
-      setError(`You can upload no more than ${MAX_FILES} files`);
+      setError(copy.tooMany(MAX_FILES));
       return;
     }
 
@@ -145,6 +158,11 @@ export default function UploadForm({
   }
 
   async function onConvert() {
+    setError(null);
+    if (supportedOutputs && !supportedOutputs.has(format)) {
+      setError(copy.unsupportedOutput);
+      return;
+    }
     if (!files.length) {
       setError(errors.noFile);
       return;
@@ -208,6 +226,12 @@ export default function UploadForm({
         onDrop={onDrop}
         role="button"
         tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            pickFile();
+          }
+        }}
       >
         <input
           ref={inputRef}
@@ -225,7 +249,7 @@ export default function UploadForm({
           </div>
         ) : (
           <div className="text-sm">
-            <div className="font-medium">{files.length} file(s) selected</div>
+            <div className="font-medium">{copy.selected}: {files.length}</div>
             {firstFile && (
               <div className="text-xs text-neutral-600">
                 {info.inputFormat}:{" "}
@@ -239,11 +263,11 @@ export default function UploadForm({
             )}
             <div className="mt-1 text-xs text-neutral-600">
               {info.size}: {formatBytes(totalSize)}
-              {files.length > 1 ? " total" : ""}
+              {files.length > 1 ? ` ${copy.total}` : ""}
             </div>
             {files.length > 1 && (
               <div className="mt-1 text-xs text-neutral-600">
-                Multiple files will download as a ZIP archive.
+                {copy.zip}
               </div>
             )}
             <button
@@ -278,7 +302,7 @@ export default function UploadForm({
               { val: "ico", label: "Favicon (ICO)" },
               { val: "pdf", label: "PDF" },
             ].map(({ val, label }) => (
-              <option key={val} value={val}>
+              <option key={val} value={val} disabled={supportedOutputs !== null && !supportedOutputs.has(val)}>
                 {label}
               </option>
             ))}
@@ -297,7 +321,7 @@ export default function UploadForm({
         <div className="grid gap-4 rounded border border-neutral-200 p-3 md:grid-cols-2">
           {showQuality && (
             <label className="flex flex-col gap-2 text-sm">
-              <span className="font-medium">Quality: {quality}%</span>
+              <span className="font-medium">{copy.quality}: {quality}%</span>
               <input
                 type="range"
                 min="10"
@@ -312,7 +336,7 @@ export default function UploadForm({
           {showBackground && (
             <label className="flex flex-col gap-2 text-sm">
               <span className="font-medium">
-                Background for transparent pixels
+                {copy.background}
               </span>
               <input
                 type="color"
@@ -326,8 +350,13 @@ export default function UploadForm({
       )}
 
       <div className="text-xs text-neutral-500">
-        Limits: up to {MAX_FILES} files, {MAX_FILE_SIZE_MB} MB per file.
+        {copy.limits(MAX_FILES, MAX_FILE_SIZE_MB)}
       </div>
+
+      <p className="text-xs text-neutral-600">{copy.decoding}</p>
+      {supportedOutputs && !supportedOutputs.has(format) && (
+        <p role="status" className="rounded border p-3 text-sm">{copy.unsupportedOutput}</p>
+      )}
 
       {loading && (
         <div className="w-full h-2 bg-neutral-200 rounded overflow-hidden">
@@ -342,7 +371,7 @@ export default function UploadForm({
       )}
 
       <button
-        disabled={loading}
+        disabled={loading || supportedOutputs === null || !supportedOutputs.has(format)}
         onClick={onConvert}
         className="rounded bg-black text-white px-4 py-2 text-sm disabled:opacity-60"
       >

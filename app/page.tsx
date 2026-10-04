@@ -3,28 +3,22 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import UploadForm from "@/components/UploadForm";
 import YandexAdSlot from "@/components/YandexAdSlot";
+import ToolLinks from "@/components/ToolLinks";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "FormatKit - Online Image Converter for JPG, PNG, WebP, AVIF, HEIC and PDF",
+  title: "FormatKit — Image Conversion Tools for JPG, PNG, WebP and PDF",
   description:
-    "Convert images online in your browser. FormatKit supports JPG, PNG, WebP, AVIF, HEIC, TIFF, GIF, ICO and PDF with no registration.",
+    "Convert images to JPG, PNG, WebP, PDF and ICO in your browser. Batch downloads, quality settings and transparent backgrounds, with no registration.",
   alternates: {
     canonical: absoluteUrl("/"),
-    languages: {
-      en: absoluteUrl("/en"),
-      ru: absoluteUrl("/ru"),
-      es: absoluteUrl("/es"),
-      de: absoluteUrl("/de"),
-      "x-default": absoluteUrl("/"),
-    },
   },
   openGraph: {
     title: "FormatKit - Online Image Converter",
     description:
-      "Fast browser-based image conversion for JPG, PNG, WebP, AVIF, HEIC, TIFF, GIF, ICO and PDF.",
+      "Browser-based image conversion with quality settings, batch downloads and no registration. Some formats require browser support.",
     url: absoluteUrl("/"),
     type: "website",
   },
@@ -82,10 +76,10 @@ export default function RootPage() {
               FormatKit online image converter
             </h1>
             <p className="max-w-2xl text-lg text-neutral-700">
-              Convert JPG, PNG, WebP, AVIF, HEIC, TIFF, GIF, ICO and PDF files
-              directly in your browser. Choose the output format, process one
-              or several files, and download the result without creating an
-              account.
+              Convert images to JPG, PNG, WebP, PDF, TIFF, static GIF and ICO
+              directly in your browser. HEIC input and AVIF output require
+              browser support. Choose a format, process one or several images,
+              and download the result without creating an account.
             </p>
             <div className="flex flex-wrap gap-3 text-sm">
               <Link className="rounded border px-3 py-2 hover:bg-neutral-50" href="/en">
@@ -107,6 +101,8 @@ export default function RootPage() {
         </section>
 
         <YandexAdSlot placement="root-after-converter" />
+
+        <ToolLinks locale="en" />
 
         <section className="grid gap-4 md:grid-cols-3">
           <div className="rounded border p-4">

@@ -41,6 +41,19 @@ export function safeExt(format: string) {
   return format === "jpeg" ? "jpg" : format;
 }
 
+export async function supportsBrowserOutput(format: OutFormat): Promise<boolean> {
+  if (!["jpeg", "png", "webp", "avif"].includes(format)) return true;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1;
+  return new Promise((resolve) => {
+    try {
+      canvas.toBlob((blob) => resolve(blob?.type === MIME_BY_FORMAT[format]), MIME_BY_FORMAT[format]);
+    } catch {
+      resolve(false);
+    }
+  });
+}
+
 function getBaseName(name: string) {
   return name.replace(/\.[^/.]+$/, "") || "converted";
 }

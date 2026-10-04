@@ -1,6 +1,7 @@
 import FaqSchema from "@/components/FaqSchema";
 import UploadForm from "@/components/UploadForm";
 import YandexAdSlot from "@/components/YandexAdSlot";
+import ToolLinks from "@/components/ToolLinks";
 import { DICTIONARY, Locale } from "@/dictionary";
 import { FAQ } from "@/lib/faq";
 import { getConverterPageContent } from "@/lib/converterPageContent";
@@ -343,6 +344,7 @@ export default async function Page({
             ))}
           </ul>
         </article>
+        <ToolLinks locale={locale as Locale} current={converter} />
       </div>
       <script
         type="application/ld+json"

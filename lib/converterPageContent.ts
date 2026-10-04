@@ -1,4 +1,5 @@
 import type { Locale } from "@/dictionary";
+import { RU_CONVERSION_DETAILS } from "@/lib/practicalConversionContent";
 
 type ConverterPageContent = {
   introTitle: string;
@@ -635,7 +636,7 @@ export function getConverterPageContent(
     tipsTitle: copy.tipsTitle,
     tips: [...copy.tips(sourceLabel, targetLabel)],
     extraSections:
-      locale === "en" ? [...(EN_CONVERTER_EXTRA[converter] ?? [])] : [],
+      locale === "en" ? [...(EN_CONVERTER_EXTRA[converter] ?? [])] : locale === "ru" ? [...(RU_CONVERSION_DETAILS[converter] ?? [])] : [],
     faqTitle: copy.faqTitle,
   };
 }

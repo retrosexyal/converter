@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = SITE_URL;
   // Update this date only when page content changes in a meaningful way.
   const lastModified = CONTENT_LAST_MODIFIED;
+  const toolsLastModified = new Date("2026-10-04T00:00:00.000Z");
 
   const routes: MetadataRoute.Sitemap = [];
 
@@ -16,21 +17,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   routes.push({
     url: siteUrl,
-    lastModified,
+    lastModified: toolsLastModified,
     changeFrequency: "weekly",
     priority: 1,
-    alternates: {
-      languages: {
-        ...alternateLanguages(locales, (l) => `${siteUrl}/${l}`),
-        "x-default": siteUrl,
-      },
-    },
   });
 
   for (const locale of locales) {
     routes.push({
       url: `${siteUrl}/${locale}`,
-      lastModified,
+      lastModified: toolsLastModified,
       changeFrequency: "weekly",
       priority: 1,
       alternates: {
@@ -56,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const slug of Object.keys(dict.converters)) {
       routes.push({
         url: `${siteUrl}/${locale}/${slug}`,
-        lastModified,
+        lastModified: toolsLastModified,
         changeFrequency: "weekly",
         priority: 0.8,
         alternates: {

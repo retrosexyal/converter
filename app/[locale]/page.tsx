@@ -6,6 +6,7 @@ import { DICTIONARY, type Locale } from "@/dictionary";
 import { FAQ } from "@/lib/faq";
 import { absoluteUrl, alternateLanguages } from "@/lib/seo";
 import { notFound } from "next/navigation";
+import ToolLinks from "@/components/ToolLinks";
 
 const locales = Object.keys(DICTIONARY);
 
@@ -62,6 +63,8 @@ export default async function HomePage({
         <UploadForm title={cta} locale={locale as Locale} />
 
         <YandexAdSlot placement="home-after-converter" />
+
+        <ToolLinks locale={locale as Locale} />
 
         <section className="content-article max-w-none">
           <h2>{faqTitle}</h2>

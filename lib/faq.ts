@@ -14,12 +14,12 @@ export const FAQ = {
       {
         question: "Какие форматы изображений поддерживаются?",
         answer:
-          "Сервис поддерживает изображения JPG (JPEG), PNG, WebP, AVIF, HEIC, TIFF и GIF. Вы можете конвертировать файл в один из доступных выходных форматов.",
+          "PNG, JPEG, WebP и GIF читаются в совместимых браузерах. HEIC/HEIF, TIFF и AVIF зависят от браузера и операционной системы. Доступность выходного формата проверяется в форме. PDF — только выходной формат.",
       },
       {
         question: "Поддерживается ли формат HEIC (iPhone)?",
         answer:
-          "Да, формат HEIC поддерживается. Обратите внимание, что его обработка может зависеть от технических возможностей сервера.",
+          "HEIC читается только в браузерах и операционных системах с поддержкой этого формата. Серверного декодера нет. Если файл не открывается, экспортируйте его в JPEG в приложении Фото или другом совместимом приложении.",
       },
       {
         question: "Безопасно ли использовать сервис?",
@@ -46,7 +46,7 @@ export const FAQ = {
       {
         question: "Which image formats are supported?",
         answer:
-          "The service supports images in JPG (JPEG), PNG, WebP, AVIF, HEIC, TIFF, and GIF formats. You can convert files to any supported output format.",
+          "PNG, JPEG, WebP and GIF can be read by compatible browsers. HEIC/HEIF, TIFF and AVIF depend on your browser and operating system. The form checks output format support. PDF is output only.",
       },
       {
         question: "Is HEIC (iPhone) format supported?",
@@ -78,12 +78,12 @@ export const FAQ = {
       {
         question: "¿Qué formatos de imagen son compatibles?",
         answer:
-          "El servicio admite imágenes en formatos JPG (JPEG), PNG, WebP, AVIF, HEIC, TIFF y GIF. Puedes convertir los archivos a cualquier formato de salida compatible.",
+          "PNG, JPEG, WebP y GIF se leen en navegadores compatibles. HEIC/HEIF, TIFF y AVIF dependen del navegador y del sistema operativo. El formulario comprueba los formatos de salida. PDF solo está disponible como salida.",
       },
       {
         question: "¿Es compatible el formato HEIC (iPhone)?",
         answer:
-          "Sí, las imágenes HEIC son compatibles. La disponibilidad puede depender de las capacidades técnicas del servidor.",
+          "HEIC requiere un navegador y un sistema operativo compatibles. No hay decodificador en el servidor. Si el archivo no se abre, expórtalo como JPEG en una aplicación compatible.",
       },
       {
         question: "¿Es seguro utilizar el servicio?",
@@ -110,12 +110,12 @@ export const FAQ = {
       {
         question: "Welche Bildformate werden unterstützt?",
         answer:
-          "Der Dienst unterstützt Bilder in den Formaten JPG (JPEG), PNG, WebP, AVIF, HEIC, TIFF und GIF. Du kannst Dateien in jedes unterstützte Ausgabeformat konvertieren.",
+          "PNG, JPEG, WebP und GIF werden in kompatiblen Browsern gelesen. HEIC/HEIF, TIFF und AVIF hängen vom Browser und Betriebssystem ab. Das Formular prüft die Ausgabeformate. PDF ist nur ein Ausgabeformat.",
       },
       {
         question: "Wird das HEIC-Format (iPhone) unterstützt?",
         answer:
-          "Ja, HEIC-Bilder werden unterstützt. Die Verfügbarkeit kann von den technischen Möglichkeiten des Servers abhängen.",
+          "HEIC benötigt einen kompatiblen Browser und ein kompatibles Betriebssystem. Es gibt keinen Server-Decoder. Falls die Datei nicht geöffnet werden kann, exportiere sie in einer kompatiblen App als JPEG.",
       },
       {
         question: "Ist die Nutzung des Dienstes sicher?",
@@ -145,7 +145,7 @@ export const FAQ = {
       {
         question: "Какие форматы изображений поддерживаются?",
         answer:
-          "Поддерживаются форматы JPG (JPEG), PNG, WebP, AVIF, HEIC, TIFF и GIF.",
+          "PNG, JPEG, WebP и GIF читаются в совместимых браузерах. HEIC/HEIF, TIFF и AVIF требуют поддержки браузером. PDF доступен только на выходе.",
       },
       {
         question: "Безопасно ли загружать изображения?",
@@ -168,7 +168,7 @@ export const FAQ = {
       {
         question: "Which image formats are supported?",
         answer:
-          "Supported formats include JPG (JPEG), PNG, WebP, AVIF, HEIC, TIFF, and GIF.",
+          "PNG, JPEG, WebP and GIF work in compatible browsers. HEIC/HEIF, TIFF and AVIF require browser support. PDF is output only.",
       },
       {
         question: "Is it safe to upload images?",
@@ -189,7 +189,7 @@ export const FAQ = {
       {
         question: "¿Qué formatos de imagen son compatibles?",
         answer:
-          "Los formatos compatibles incluyen JPG (JPEG), PNG, WebP, AVIF, HEIC, TIFF y GIF.",
+          "PNG, JPEG, WebP y GIF se leen en navegadores compatibles. HEIC/HEIF, TIFF y AVIF requieren compatibilidad del navegador. PDF solo está disponible como salida.",
       },
       {
         question: "¿Es seguro subir imágenes?",
@@ -210,7 +210,7 @@ export const FAQ = {
       {
         question: "Welche Bildformate werden unterstützt?",
         answer:
-          "Unterstützte Formate sind JPG (JPEG), PNG, WebP, AVIF, HEIC, TIFF und GIF.",
+          "PNG, JPEG, WebP und GIF funktionieren in kompatiblen Browsern. HEIC/HEIF, TIFF und AVIF benötigen Browser-Unterstützung. PDF ist nur ein Ausgabeformat.",
       },
       {
         question: "Ist das Hochladen von Bildern sicher?",
