@@ -35,6 +35,7 @@ export type ConverterSeo = {
 };
 
 export const CONTENT_LAST_MODIFIED = new Date("2026-06-24T00:00:00.000Z");
+export const FOCUSED_CONTENT_LAST_MODIFIED = new Date("2026-10-23T00:00:00.000Z");
 
 export const CONVERTER_SEO: Record<string, ConverterSeo> = {
   "webp-to-jpeg": {
@@ -55,9 +56,9 @@ export const CONVERTER_SEO: Record<string, ConverterSeo> = {
     ],
   },
   "webp-to-png": {
-    metaTitle: "WebP to PNG Converter - Keep Transparency, No Upload",
+    metaTitle: "WebP to PNG Converter - Batch, Transparent, No Upload",
     metaDescription:
-      "Convert WebP to PNG online in your browser. Preserve transparency, batch convert files, and download PNG results without registration.",
+      "Batch convert WebP to PNG while keeping transparent backgrounds and original dimensions. Up to 20 images, ZIP download, no upload or registration.",
     featureList: [
       "Convert WebP to PNG",
       "Preserve transparent backgrounds",
@@ -106,13 +107,13 @@ export const CONVERTER_SEO: Record<string, ConverterSeo> = {
     ],
   },
   "image-to-ico": {
-    metaTitle: "Image to ICO Converter - Create Favicon Files Online",
+    metaTitle: "Image to ICO Converter - Transparent 16, 32 & 48 px",
     metaDescription:
-      "Convert PNG, JPG, or WebP images to ICO favicon files. Create browser-ready icons for websites and apps with no registration.",
+      "Convert PNG, JPG or WebP to a multi-size ICO. Choose 16, 32 and 48 px, preserve transparency, and preview your favicon on light and dark backgrounds.",
     featureList: [
       "Convert images to ICO",
-      "Create favicon files",
-      "Generate browser-ready icons",
+      "Choose 16, 32 and 48 px in one ICO",
+      "Preview transparent icons on light and dark backgrounds",
       "No registration required",
     ],
     relatedConverters: [
@@ -244,16 +245,16 @@ export const SEO_PAGES: Record<string, SeoPageData> = {
   },
   "favicon-generator": {
     slug: "favicon-generator",
-    metaTitle: "Favicon Generator - Create ICO Icons from Images",
+    metaTitle: "Favicon Generator - ICO, PNG & Website ZIP Package",
     metaDescription:
-      "Create a website favicon from PNG, JPG or WebP images. Generate an ICO file for browser tabs, bookmarks and basic website use.",
-    h1: "Favicon generator",
+      "Generate a website favicon package from your logo: multi-size ICO, PNG icons, Apple Touch icon and ready-to-use HTML. Local processing, no account.",
+    h1: "Generate a favicon package for your website",
     intro:
-      "Create a simple ICO favicon from a source image. Use it for browser tabs, bookmarks and older website integrations that still expect an .ico file.",
+      "Turn a PNG, JPG or WebP logo into a website icon package. Preview small icons, download a ZIP with ICO and PNG files, then use the included HTML to install them on your site.",
     benefits: [
-      "Create an ICO favicon from common image formats.",
-      "Prepare a browser-ready website icon.",
-      "Use source logos, app icons or simplified graphics.",
+      "One favicon.ico containing 16, 32 and 48 px PNG-backed images.",
+      "Separate 16, 32 and 48 px PNG files plus a 180 px Apple Touch icon.",
+      "HTML link tags and installation instructions included in the ZIP.",
       "No registration required.",
     ],
     converterLinks: [
@@ -266,7 +267,21 @@ export const SEO_PAGES: Record<string, SeoPageData> = {
       {
         title: "Favicon sizes",
         body: [
-          "Classic ICO favicons often include 16x16, 32x32 and 48x48 versions. FormatKit creates a compact browser icon output suitable for basic favicon use.",
+          "The website package contains all three ICO sizes: 16x16, 32x32 and 48x48. It also includes matching PNG files and apple-touch-icon.png at 180x180 for an iOS home-screen icon. It does not include a web app manifest or PWA install assets.",
+        ],
+      },
+      {
+        title: "Install a favicon in HTML, Next.js or WordPress",
+        bullets: [
+          "HTML: extract the icon files into the public root and paste favicon-links.html into the head of your pages. Adjust the root-relative paths if your site runs in a subdirectory.",
+          "Next.js App Router: place the files in public/ and configure metadata.icons with /favicon.ico, /favicon-32x32.png and /apple-touch-icon.png. Replace any existing app/favicon.ico or file-based icon that would override your metadata.",
+          "WordPress: use a square source image of at least 512x512 in the Site Icon setting. The 180 px Apple Touch image in this package is not a replacement for that source. For a custom theme, reference the package files from your theme head.",
+        ],
+      },
+      {
+        title: "My favicon is not updating",
+        body: [
+          "Open the icon URL directly and confirm it returns the new image rather than a missing page. Check the page source for an older rel=icon tag or a competing framework icon. Browsers cache favicons aggressively; try a private window or a versioned file URL after deployment.",
         ],
       },
       {
@@ -280,8 +295,9 @@ export const SEO_PAGES: Record<string, SeoPageData> = {
       {
         question: "How do I use the favicon on a website?",
         answer:
-          'Upload the generated favicon.ico file to your site and reference it with a link tag such as rel="icon" in the page head.',
+          'Extract the ZIP into your site’s public root and paste the supplied favicon-links.html tags into the head. For Next.js, use metadata.icons instead. Update paths for subdirectory deployments.',
       },
+      { question: "Does the ZIP include a PWA manifest?", answer: "No. It includes ICO, PNG, a 180 px Apple Touch icon, HTML tags and instructions. An installable web app needs its own manifest and other application settings." },
       PRIVACY_FAQ,
     ],
     schemaName: "Favicon Generator",

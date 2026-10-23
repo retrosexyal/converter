@@ -21,6 +21,9 @@ export default function ToolLinks({ locale, current }: { locale: Locale; current
       <h2 className="text-2xl font-semibold">{current ? copy.related : copy.title}</h2>
       {!current && <p className="max-w-3xl text-sm text-neutral-600">{copy.intro}</p>}
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {locale === "en" && (!current || current === "image-to-ico") && (
+          <li><Link href="/en/favicon-generator" className="block rounded border p-3 underline underline-offset-4 hover:border-neutral-500">Website favicon package: ICO, PNG and HTML</Link></li>
+        )}
         {tools.map(([slug, page]) => (
           <li key={slug}>
             <Link href={`/${locale}/${slug}`} className="block rounded border p-3 underline underline-offset-4 hover:border-neutral-500">

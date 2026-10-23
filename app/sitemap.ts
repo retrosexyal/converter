@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { DICTIONARY } from "@/dictionary";
 import { alternateLanguages, SITE_URL } from "@/lib/seo";
-import { CONTENT_LAST_MODIFIED, SEO_PAGE_SLUGS } from "@/lib/seoPageData";
+import { CONTENT_LAST_MODIFIED, FOCUSED_CONTENT_LAST_MODIFIED, SEO_PAGE_SLUGS } from "@/lib/seoPageData";
 
 export const dynamic = "force-static";
 
@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const slug of Object.keys(dict.converters)) {
       routes.push({
         url: `${siteUrl}/${locale}/${slug}`,
-        lastModified: toolsLastModified,
+        lastModified: slug === "image-to-ico" || (locale === "en" && slug === "webp-to-png") ? FOCUSED_CONTENT_LAST_MODIFIED : toolsLastModified,
         changeFrequency: "weekly",
         priority: 0.8,
         alternates: {
@@ -82,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const slug of SEO_PAGE_SLUGS) {
     routes.push({
       url: `${siteUrl}/en/${slug}`,
-      lastModified,
+      lastModified: slug === "favicon-generator" ? FOCUSED_CONTENT_LAST_MODIFIED : lastModified,
       changeFrequency: "monthly",
       priority: slug === "batch-image-converter" ? 0.8 : 0.7,
     });

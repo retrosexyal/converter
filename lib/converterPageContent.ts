@@ -112,7 +112,7 @@ const EN_CONVERTER_EXTRA: Record<
     {
       title: "When to use WebP to PNG",
       body: [
-        "Use PNG when you need a lossless file, transparent background, or compatibility with design tools and editors that prefer PNG over WebP.",
+        "Use PNG for transparent product logos, UI assets or WebP downloads that your image editor cannot open. Select several files to export a batch: logo.webp and badge.webp become logo.png and badge.png inside converted-images.zip, with their original dimensions.",
       ],
     },
     {
@@ -124,8 +124,10 @@ const EN_CONVERTER_EXTRA: Record<
     {
       title: "Quality and file size",
       bullets: [
-        "PNG is lossless and often larger than WebP.",
+        "PNG is lossless and often larger than WebP. It cannot recover detail already lost in a compressed source.",
         "Use PNG for logos, screenshots and UI graphics.",
+        "Animated WebP becomes one static frame; animation is not preserved.",
+        "EXIF metadata and the original embedded color profile are not copied by canvas export.",
         "Use JPG or WebP for photos when smaller file size matters more.",
       ],
     },
@@ -197,13 +199,13 @@ const EN_CONVERTER_EXTRA: Record<
     {
       title: "Favicon sizes",
       body: [
-        "Classic favicon ICO files commonly include 16x16, 32x32 and 48x48 icon sizes. FormatKit creates a compact icon output from your source image for basic browser favicon use.",
+        "Choose 16x16, 32x32 and 48x48 sizes to embed in the same ICO. The default includes all three as PNG-compressed images. Preview each size on light and dark backgrounds; a detailed logo can lose its shape at 16 pixels.",
       ],
     },
     {
       title: "ICO vs PNG icons",
       body: [
-        "PNG favicons are common on modern websites and can be referenced directly in HTML. ICO is still useful as a compatibility format because one .ico file can be used by browsers and legacy systems that expect it.",
+        "PNG is useful when you need one image per size; ICO bundles several sizes in one file. FormatKit writes PNG-backed ICO entries for modern browsers and systems, not legacy BMP-only icon readers. Enable the website package to download both ICO and PNG icons with HTML installation tags.",
       ],
     },
     {

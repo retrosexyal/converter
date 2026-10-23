@@ -1,5 +1,6 @@
 import JSZip from "jszip";
 import { PDFDocument } from "pdf-lib";
+import { faviconCanvas, packIco, ICO_SIZES, FAVICON_HTML, type IconSize } from "@/lib/favicon";
 import {
   ALLOWED_OUT,
   ALLOWED_OUT_FORMAT,
@@ -24,6 +25,9 @@ type ConversionResult = {
 export type ConversionOptions = {
   quality?: number;
   backgroundColor?: string;
+  icoSizes?: IconSize[];
+  icoBackground?: string;
+  faviconPackage?: boolean;
 };
 
 const MIME_BY_FORMAT: Record<OutFormat, string> = {
@@ -393,44 +397,24 @@ function imageDataToGif(imageData: ImageData) {
   return blobFromBytes(new Uint8Array(bytes), "image/gif");
 }
 
-async function canvasToIco(source: HTMLCanvasElement) {
-  const size = 32;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
+async function canvasToIco(source: HTMLCanvasElement, sizes: readonly IconSize[], background?: string) {
+  const images = await Promise.all(sizes.map(async (size) => {
+    const png = await canvasToBlob(faviconCanvas(source, size, background), "image/png");
+    return { size, bytes: new Uint8Array(await png.arrayBuffer()) };
+  }));
+  return new Blob([packIco(images)], { type: "image/x-icon" });
+}
 
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Canvas недоступен в этом браузере");
-
-  const scale = Math.min(size / source.width, size / source.height);
-  const width = Math.round(source.width * scale);
-  const height = Math.round(source.height * scale);
-  const x = Math.round((size - width) / 2);
-  const y = Math.round((size - height) / 2);
-
-  ctx.drawImage(source, x, y, width, height);
-
-  const png = await canvasToBlob(canvas, "image/png");
-  const pngBytes = new Uint8Array(await png.arrayBuffer());
-  const headerSize = 6 + 16;
-  const ico = new Uint8Array(headerSize + pngBytes.length);
-  const view = new DataView(ico.buffer);
-
-  writeUint16LE(view, 0, 0); // reserved
-  writeUint16LE(view, 2, 1); // icon
-  writeUint16LE(view, 4, 1); // images count
-
-  ico[6] = size;
-  ico[7] = size;
-  ico[8] = 0;
-  ico[9] = 0;
-  writeUint16LE(view, 10, 1);
-  writeUint16LE(view, 12, 32);
-  writeUint32LE(view, 14, pngBytes.length);
-  writeUint32LE(view, 18, headerSize);
-  ico.set(pngBytes, headerSize);
-
-  return blobFromBytes(ico, "image/x-icon");
+async function canvasToFaviconPackage(source: HTMLCanvasElement, background?: string) {
+  const zip = new JSZip();
+  zip.file("favicon.ico", await canvasToIco(source, ICO_SIZES, background));
+  for (const size of [16, 32, 48, 180]) {
+    const name = size === 180 ? "apple-touch-icon.png" : `favicon-${size}x${size}.png`;
+    zip.file(name, await canvasToBlob(faviconCanvas(source, size, background), "image/png"));
+  }
+  zip.file("favicon-links.html", FAVICON_HTML);
+  zip.file("README.txt", "Copy the icon files to your site's public root, then paste favicon-links.html into the <head> of your pages.\nFor Next.js App Router, copy icons to public/ and set metadata.icons in your layout.\nFor a subdirectory deployment, update the paths in the HTML snippet.\nPNG-backed ICO: 16, 32 and 48 px. Apple Touch icon: 180 px. This is not a PWA package.\nIf the old icon persists, check its URL directly and refresh the browser cache.\n");
+  return zip.generateAsync({ type: "blob" });
 }
 
 function normalizeQuality(value: number | undefined, fallback: number) {
@@ -474,7 +458,9 @@ async function convertOne(
   } else if (format === "pdf") {
     blob = await canvasToPdf(canvas);
   } else if (format === "ico") {
-    blob = await canvasToIco(canvas);
+    blob = options.faviconPackage
+      ? await canvasToFaviconPackage(canvas, options.icoBackground)
+      : await canvasToIco(canvas, options.icoSizes ?? ICO_SIZES, options.icoBackground);
   } else if (format === "tiff") {
     blob = imageDataToTiff(getCanvasImageData(canvas));
   } else if (format === "gif") {
@@ -485,7 +471,9 @@ async function convertOne(
 
   return {
     blob,
-    name: `${getBaseName(file.name)}.${safeExt(format)}`,
+    name: format === "ico" && options.faviconPackage
+      ? `${getBaseName(file.name)}-favicons.zip`
+      : `${getBaseName(file.name)}.${safeExt(format)}`,
   };
 }
 
@@ -511,10 +499,18 @@ export async function convertFilesInBrowser(
   if (files.length === 1) return convertOne(files[0], format, options);
 
   const zip = new JSZip();
+  const usedNames = new Set<string>();
 
   for (const file of files) {
     const converted = await convertOne(file, format, options);
-    zip.file(converted.name, converted.blob);
+    let name = converted.name;
+    let suffix = 2;
+    const dot = name.lastIndexOf(".");
+    while (usedNames.has(name.toLowerCase())) {
+      name = `${converted.name.slice(0, dot)}-${suffix++}${converted.name.slice(dot)}`;
+    }
+    usedNames.add(name.toLowerCase());
+    zip.file(name, converted.blob);
   }
 
   return {

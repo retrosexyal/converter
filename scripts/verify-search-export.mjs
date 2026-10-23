@@ -18,7 +18,10 @@ for (const url of urls) {
   const file = exportedFile(url);
   if (!file) { failures.push(`Missing sitemap page: ${url.pathname}`); continue; }
   const html = fs.readFileSync(file, "utf8");
-  if (!/<h1[\s>]/.test(html)) failures.push(`Missing H1: ${url.pathname}`);
+  if ([...html.matchAll(/<h1[\s>]/g)].length !== 1) failures.push(`Expected one H1: ${url.pathname}`);
+  if (!/<title>[^<]+<\/title>/.test(html)) failures.push(`Missing title: ${url.pathname}`);
+  if (!/<meta\b[^>]*name="description"[^>]*content="[^"]+"/.test(html)) failures.push(`Missing description: ${url.pathname}`);
+  if (/<meta\b[^>]*name="(?:robots|googlebot)"[^>]*content="[^"]*noindex/i.test(html)) failures.push(`Unexpected noindex: ${url.pathname}`);
   const canonicalTag = html.match(/<link\b[^>]*rel="canonical"[^>]*>/)?.[0];
   const canonical = canonicalTag?.match(/href="([^"]+)"/)?.[1];
   if (!canonical || new URL(canonical).href !== url.href) failures.push(`Canonical mismatch: ${url.pathname}: ${canonical}`);
@@ -33,9 +36,19 @@ for (const url of urls) {
   }
 }
 
+for (const slug of ["favicon-generator", "image-to-ico", "webp-to-png"]) {
+  const url = new URL(`/en/${slug}`, origin);
+  const file = exportedFile(url);
+  if (!file) continue;
+  const html = fs.readFileSync(file, "utf8");
+  if (!/<input[^>]+type="file"/.test(html)) failures.push(`Focused tool has no converter: ${slug}`);
+  if (slug !== "webp-to-png" && !html.includes("Favicon settings")) failures.push(`Missing favicon controls: ${slug}`);
+  if (slug === "favicon-generator" && !html.includes("favicon-links.html")) failures.push("Missing favicon installation instructions");
+}
+
 if (failures.length) {
   console.error([...new Set(failures)].join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`Checked ${urls.length} sitemap pages: canonical URLs, headings, language self-links and internal links are valid.`);
+  console.log(`Checked ${urls.length} sitemap pages: canonical URLs, titles, descriptions, single H1, indexability, language self-links and internal links. Focused tools have converter controls.`);
 }

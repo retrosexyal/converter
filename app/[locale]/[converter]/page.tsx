@@ -10,6 +10,7 @@ import { CONVERTER_SEO, SEO_PAGES, SEO_PAGE_SLUGS } from "@/lib/seoPageData";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FOCUSED_TOOLS } from "@/lib/focusedToolContent";
 
 const locales = Object.keys(DICTIONARY);
 type ConverterType = keyof typeof DICTIONARY.en.converters;
@@ -47,7 +48,7 @@ export async function generateMetadata({
     const page = SEO_PAGES[converter];
 
     return {
-      title: page.metaTitle,
+      title: { absolute: page.metaTitle },
       description: page.metaDescription,
       alternates: {
         canonical: absoluteUrl(`/${locale}/${converter}`),
@@ -68,7 +69,7 @@ export async function generateMetadata({
   const description = seo?.metaDescription ?? page.metaDescription;
 
   return {
-    title,
+    title: seo ? { absolute: title } : title,
     description,
       alternates: {
         canonical: absoluteUrl(`/${locale}/${converter}`),
@@ -145,6 +146,12 @@ export default async function Page({
         <article className="content-article max-w-none">
           <h1>{seoPage.h1}</h1>
           <p>{seoPage.intro}</p>
+
+          {converterQuery === "favicon-generator" && (
+            <div className="not-prose my-6">
+              <UploadForm title="Create your website icons" locale="en" defaultFormat="ico" hideFormatSelect faviconPackage />
+            </div>
+          )}
 
           <h2>Key benefits</h2>
           <ul>
@@ -229,7 +236,8 @@ export default async function Page({
 
   const page = dict.converters[converter as keyof typeof dict.converters];
 
-  const faqs = FAQ.base[locale as Locale];
+  const focused = locale === "en" ? FOCUSED_TOOLS[converter] : undefined;
+  const faqs = focused?.faqs ?? FAQ.base[locale as Locale];
   const content = getConverterPageContent(converter, locale as Locale);
   const seo = locale === "en" ? CONVERTER_SEO[converter] : undefined;
   const featureList =
@@ -245,6 +253,10 @@ export default async function Page({
       <FaqSchema faqs={faqs} />
 
       <div className="flex flex-col gap-10">
+        <header>
+          <h1 className="text-3xl font-semibold">{focused?.h1 ?? page.h1}</h1>
+          <p className="mt-3 text-neutral-700">{focused?.intro ?? page.description}</p>
+        </header>
         <UploadForm
           title={page.title}
           defaultFormat={converter.split("-to-")[1]}
@@ -255,9 +267,6 @@ export default async function Page({
         <YandexAdSlot placement={`converter-${converter}-after-form`} />
 
         <article className="content-article max-w-none">
-          <h1>{page.h1}</h1>
-          <p>{page.description}</p>
-
           <h2>{content.introTitle}</h2>
           <p>{content.introText}</p>
 

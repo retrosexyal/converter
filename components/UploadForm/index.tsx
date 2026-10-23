@@ -6,6 +6,7 @@ import { DICTIONARY } from "@/dictionary";
 import { OutFormat, UploadFormProps } from "./models";
 import { convertFilesInBrowser, supportsBrowserOutput } from "@/lib/clientImageConverter";
 import { UPLOAD_COPY } from "@/lib/uploadCopy";
+import FaviconOptions, { type FaviconSettings } from "../FaviconOptions";
 import {
   ALLOWED_IN,
   ALLOWED_IN_EXT,
@@ -63,6 +64,7 @@ export default function UploadForm({
   defaultFormat = "webp",
   hideFormatSelect = false,
   title,
+  faviconPackage = false,
 }: UploadFormProps) {
   const copy = UPLOAD_COPY[locale];
   const {
@@ -88,6 +90,7 @@ export default function UploadForm({
   const [format, setFormat] = useState<string>(defaultFormat);
   const [quality, setQuality] = useState(85);
   const [backgroundColor, setBackgroundColor] = useState("#ffffff");
+  const [favicon, setFavicon] = useState<FaviconSettings>({ sizes: [16, 32, 48], transparent: true, background: "#ffffff", package: faviconPackage });
   const [loading, setLoading] = useState(false);
 
   const [error, setError] = useState<string | null>(null);
@@ -174,6 +177,9 @@ export default function UploadForm({
       const result = await convertFilesInBrowser(files, format, {
         quality: quality / 100,
         backgroundColor,
+        icoSizes: favicon.sizes,
+        icoBackground: favicon.transparent ? undefined : favicon.background,
+        faviconPackage: favicon.package,
       });
 
       setDownloadName(result.name);
@@ -316,6 +322,8 @@ export default function UploadForm({
           <span className="font-semibold">{format.toUpperCase()}</span>
         </div>
       )}
+
+      {format === "ico" && <FaviconOptions file={firstFile} locale={locale} settings={favicon} onChange={setFavicon} />}
 
       {(showQuality || showBackground) && (
         <div className="grid gap-4 rounded border border-neutral-200 p-3 md:grid-cols-2">

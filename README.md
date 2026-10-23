@@ -18,7 +18,8 @@ This project is a static Next.js image converter. The conversion API route was r
 - ZIP for multiple files via `jszip`.
 - Static GIF via a small browser encoder.
 - TIFF as uncompressed RGB TIFF.
-- ICO as a PNG-based 32×32 `.ico` file.
+- ICO with selectable PNG-backed 16×16, 32×32 and 48×48 entries, preserved transparency and proportional fitting.
+- Optional website favicon ZIP: multi-size ICO, 16/32/48 PNGs, 180px Apple Touch icon, HTML tags and installation instructions. No PWA manifest is generated.
 
 ## Important browser limitation
 

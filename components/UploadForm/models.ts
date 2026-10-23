@@ -8,4 +8,5 @@ export type UploadFormProps = {
   defaultFormat?: string;
   hideFormatSelect?: boolean;
   title?: string;
+  faviconPackage?: boolean;
 };

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const popularTools = [
-  { href: "/en/heic-to-jpeg", label: "HEIC to JPEG" },
+  { href: "/en/favicon-generator", label: "Website favicon package (ICO, PNG and HTML)" },
   { href: "/en/png-to-webp", label: "PNG to WebP" },
   { href: "/en/jpeg-to-pdf", label: "JPEG to PDF" },
   { href: "/en/webp-to-png", label: "WebP to PNG" },
