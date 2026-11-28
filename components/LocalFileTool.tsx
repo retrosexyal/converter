@@ -6,6 +6,7 @@ import { blobFromBytes, canvasToBlob, convertFilesInBrowser } from "@/lib/client
 import { ICO_SIZES, type IconSize } from "@/lib/favicon";
 import { MAX_FILE_SIZE_MB, MAX_FILES } from "@/constants";
 import type { LocalTool } from "@/lib/localTools";
+import FilePicker from "./FilePicker";
 import ScreenshotRedactor from "./ScreenshotRedactor";
 
 type Tool = Exclude<LocalTool, "redact-screenshot"> | "favicon-pt";
@@ -99,16 +100,17 @@ function FileToolForm({ tool }: { tool: Tool }) {
     <>
       <form onSubmit={process} onChange={() => setOutput(undefined)} className="my-6 max-w-2xl rounded-xl border border-neutral-200 p-5">
         <fieldset disabled={busy} className="flex flex-col gap-4">
-          <label className="grid gap-2">
-            {pt ? "Escolher imagem" : merge ? "Choose PDF files" : extract ? "Choose a PDF" : "Choose an image"}
-            <input type="file" accept={merge || extract ? ".pdf,application/pdf" : imageAccept} multiple={merge} required
-              onChange={(event) => {
-                setPreview("");
-                setFiles(Array.from(event.target.files ?? []));
-                setError("");
-              }}
-            />
-          </label>
+          <FilePicker
+            label={pt ? "Escolher imagem" : merge ? "Choose PDF files" : extract ? "Choose a PDF" : "Choose an image"}
+            accept={merge || extract ? ".pdf,application/pdf" : imageAccept}
+            multiple={merge}
+            required
+            onChange={(event) => {
+              setPreview("");
+              setFiles(Array.from(event.target.files ?? []));
+              setError("");
+            }}
+          />
           {merge && files.length > 0 && (
             <ol className="grid gap-2" aria-label="PDF order">
               {files.map((file, index) => (

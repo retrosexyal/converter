@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent, type PointerEvent } from "react";
 import { loadImageCanvas } from "@/lib/browserFileTools";
 import { canvasToBlob } from "@/lib/clientImageConverter";
+import FilePicker from "./FilePicker";
 import { buttonClass, fieldClass, imageAccept, ResultDownload, type Output } from "./LocalToolResult";
 
 type Point = { x: number; y: number };
@@ -109,10 +110,7 @@ export default function ScreenshotRedactor() {
 
   return (
     <div className="my-6 grid gap-4 rounded-xl border border-neutral-200 p-5">
-      <label className="grid gap-2">
-        Choose a screenshot
-        <input type="file" accept={imageAccept} disabled={busy} onChange={(event) => void open(event.target.files?.[0])} />
-      </label>
+      <FilePicker label="Choose a screenshot" accept={imageAccept} disabled={busy} onChange={(event) => void open(event.target.files?.[0])} />
       {loaded && <p>Drag over the details to cover them. Check every edge before exporting.</p>}
       <div hidden={!loaded}>
         <div className="relative inline-block max-w-full touch-none select-none align-top"

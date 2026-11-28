@@ -1,5 +1,6 @@
 "use client";
 
+import FilePicker from "./FilePicker";
 import { useState, type FormEvent } from "react";
 import type { Locale } from "@/dictionary";
 import { resizeCopy } from "@/lib/resizePresets";
@@ -62,10 +63,7 @@ export default function ImageResizer({ width, height, locale }: {
   return (
     <form onSubmit={resize} aria-busy={busy} className="my-6 flex max-w-xl flex-col gap-4 rounded-xl border border-neutral-200 p-5">
       <fieldset disabled={busy} className="flex flex-col gap-4">
-        <label className="flex flex-col gap-2">
-          {copy.file}
-          <input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required />
-        </label>
+        <FilePicker label={copy.file} name="image" accept="image/jpeg,image/png,image/webp,image/avif" required />
         <label className="flex flex-col gap-2">
           {copy.mode}
           <select name="mode" className="rounded border border-neutral-300 p-2">

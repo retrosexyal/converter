@@ -6,7 +6,7 @@ export type Output = { blob: Blob; name: string };
 
 export const imageAccept = "image/jpeg,image/png,image/webp,image/avif";
 
-export const fieldClass = "rounded border border-neutral-300 p-2";
+export const fieldClass = "tool-field rounded border border-neutral-400 p-2";
 export const buttonClass = "rounded bg-neutral-900 px-4 py-2 text-white disabled:opacity-60";
 
 export function ResultDownload({ output, portuguese = false }: {
