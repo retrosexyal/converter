@@ -519,4 +519,4 @@ export async function convertFilesInBrowser(
   };
 }
 
-export { MIME_BY_FORMAT };
+export { MIME_BY_FORMAT, decodeImage, canvasFromImage, canvasToBlob, blobFromBytes };

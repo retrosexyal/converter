@@ -1,3 +1,5 @@
+import { icoPath, ICO_LOCALES, ICO_PT_PATH, LOCAL_TOOL_SLUGS } from "@/lib/localTools";
+import { RESIZE_PRESETS } from "@/lib/resizePresets";
 import type { MetadataRoute } from "next";
 import { DICTIONARY } from "@/dictionary";
 import { alternateLanguages, SITE_URL } from "@/lib/seo";
@@ -33,6 +35,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     });
 
+    for (const { slug } of RESIZE_PRESETS) {
+      routes.push({
+        url: `${siteUrl}/${locale}/resize/${slug}`,
+        alternates: {
+          languages: alternateLanguages(locales, (l) => `${siteUrl}/${l}/resize/${slug}`),
+        },
+      });
+    }
+
     const dict = DICTIONARY[locale];
 
     routes.push({
@@ -55,10 +66,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "weekly",
         priority: 0.8,
         alternates: {
-          languages: alternateLanguages(
-            locales,
-            (l) => `${siteUrl}/${l}/${slug}`,
-          ),
+          languages: slug === "image-to-ico"
+            ? alternateLanguages(ICO_LOCALES, (l) => `${siteUrl}${icoPath(l)}`)
+            : alternateLanguages(locales, (l) => `${siteUrl}/${l}/${slug}`),
         },
       });
     }
@@ -86,6 +96,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: slug === "batch-image-converter" ? 0.8 : 0.7,
     });
+  }
+
+  routes.push({
+    url: `${siteUrl}${ICO_PT_PATH}`,
+    alternates: { languages: alternateLanguages(ICO_LOCALES, (locale) => `${siteUrl}${icoPath(locale)}`) },
+  });
+
+  for (const slug of LOCAL_TOOL_SLUGS) {
+    routes.push({ url: `${siteUrl}/en/tools/${slug}` });
   }
 
   return routes;

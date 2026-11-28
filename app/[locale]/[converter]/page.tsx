@@ -1,3 +1,5 @@
+import { icoPath, ICO_LOCALES, ICO_PT_PATH } from "@/lib/localTools";
+import { RESIZE_PRESETS, resizeLabel } from "@/lib/resizePresets";
 import FaqSchema from "@/components/FaqSchema";
 import UploadForm from "@/components/UploadForm";
 import YandexAdSlot from "@/components/YandexAdSlot";
@@ -73,9 +75,9 @@ export async function generateMetadata({
     description,
       alternates: {
         canonical: absoluteUrl(`/${locale}/${converter}`),
-        languages: alternateLanguages(locales, (l) =>
-          absoluteUrl(`/${l}/${converter}`),
-        ),
+        languages: converter === "image-to-ico"
+          ? alternateLanguages(ICO_LOCALES, (l) => absoluteUrl(icoPath(l)))
+          : alternateLanguages(locales, (l) => absoluteUrl(`/${l}/${converter}`)),
       },
     openGraph: {
       title,
@@ -326,6 +328,17 @@ export default async function Page({
               )}
             </section>
           ))}
+
+          {converter === "image-to-ico" && (
+            <ul aria-label="Favicon">
+              <li><Link href={ICO_PT_PATH} hrefLang="pt-BR" lang="pt-BR">Português (Brasil)</Link></li>
+              {RESIZE_PRESETS.filter(({ use }) => use === "Favicon").map((preset) => (
+                <li key={preset.slug}>
+                  <Link href={`/${locale}/resize/${preset.slug}`}>{resizeLabel(preset, locale as Locale)}</Link>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {seo?.relatedConverters && (
             <>
