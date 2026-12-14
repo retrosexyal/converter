@@ -10,6 +10,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { RESIZE_PRESETS, resizeCopy, resizeLabel } from "@/lib/resizePresets";
 import ToolLinks from "@/components/ToolLinks";
+import ImageMeasurements from "@/components/ImageMeasurements";
 
 const locales = Object.keys(DICTIONARY);
 
@@ -82,6 +83,7 @@ export default async function HomePage({
 
         <section id="resize" className="content-article max-w-none">
           <h2>{resizeCopy[locale as Locale].catalog}</h2>
+          <ImageMeasurements locale={locale as Locale} />
           <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
             {RESIZE_PRESETS.map((preset) => (
               <li key={preset.slug}>
