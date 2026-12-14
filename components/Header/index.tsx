@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { player } from "@/lib/player";
 import { NAV } from "@/lib/navigation";
 import { DICTIONARY, Locale } from "@/dictionary";
 
@@ -258,6 +259,12 @@ export default function Header({ locale }: { locale: Locale }) {
           >
             {VIDEO_LABELS[locale]}
           </Link>
+          <Link
+            href={`/${locale}/player`}
+            className="text-sm font-medium hover:underline"
+          >
+            {player[locale].title}
+          </Link>
           <DesktopDropdown
             label={languageTitle}
             items={NAV.language}
@@ -312,6 +319,13 @@ export default function Header({ locale }: { locale: Locale }) {
                   className="block text-sm font-medium hover:underline mt-3"
                 >
                   {VIDEO_LABELS[locale]}
+                </Link>
+                <Link
+                  href={`/${locale}/player`}
+                  onClick={() => setMobileOpen(false)}
+                  className="block text-sm font-medium hover:underline mt-3"
+                >
+                  {player[locale].title}
                 </Link>
                 <LanguageSelectMobile
                   locale={locale}

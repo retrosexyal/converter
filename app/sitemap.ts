@@ -58,6 +58,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ),
       },
     });
+    routes.push({
+      url: `${siteUrl}/${locale}/player`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: alternateLanguages(
+          locales,
+          (l) => `${siteUrl}/${l}/player`,
+        ),
+      },
+    });
 
     for (const slug of Object.keys(dict.converters)) {
       routes.push({
