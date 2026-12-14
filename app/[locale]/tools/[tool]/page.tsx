@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import LocalFileTool from "@/components/LocalFileTool";
 import { LOCAL_TOOLS, LOCAL_TOOL_SLUGS, type LocalTool } from "@/lib/localTools";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, socialImage } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; tool: string }> };
 
@@ -33,8 +33,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title: { absolute: `${title} · FormatKit` },
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical },
-    twitter: { title, description, card: "summary" },
+    openGraph: { images: [socialImage], title, description, url: canonical },
+    twitter: { title, description, card: "summary_large_image", images: [socialImage] },
   };
 }
 

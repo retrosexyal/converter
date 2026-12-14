@@ -7,7 +7,7 @@ import ToolLinks from "@/components/ToolLinks";
 import { DICTIONARY, Locale } from "@/dictionary";
 import { FAQ } from "@/lib/faq";
 import { getConverterPageContent } from "@/lib/converterPageContent";
-import { absoluteUrl, alternateLanguages, SITE_URL } from "@/lib/seo";
+import { absoluteUrl, alternateLanguages, SITE_URL, socialImage } from "@/lib/seo";
 import { CONVERTER_SEO, SEO_PAGES, SEO_PAGE_SLUGS } from "@/lib/seoPageData";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -56,6 +56,7 @@ export async function generateMetadata({
         canonical: absoluteUrl(`/${locale}/${converter}`),
       },
       openGraph: {
+        images: [socialImage],
         title: page.metaTitle,
         description: page.metaDescription,
         url: absoluteUrl(`/${locale}/${converter}`),
@@ -80,6 +81,7 @@ export async function generateMetadata({
           : alternateLanguages(locales, (l) => absoluteUrl(`/${l}/${converter}`)),
       },
     openGraph: {
+      images: [socialImage],
       title,
       description,
       url: absoluteUrl(`/${locale}/${converter}`),

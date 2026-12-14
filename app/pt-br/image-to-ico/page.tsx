@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LocalFileTool from "@/components/LocalFileTool";
 import { icoPath, ICO_LOCALES, ICO_PT_PATH } from "@/lib/localTools";
-import { absoluteUrl, alternateLanguages } from "@/lib/seo";
+import { absoluteUrl, alternateLanguages, socialImage } from "@/lib/seo";
 
 const title = "Transformar imagem em favicon ICO online";
 const description = "Crie um favicon ICO a partir de PNG, JPG, WebP ou AVIF. Escolha 16, 32 e 48 pixels, preserve a transparência e baixe o arquivo.";
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical: absoluteUrl(ICO_PT_PATH),
     languages: alternateLanguages(ICO_LOCALES, (locale) => absoluteUrl(icoPath(locale))),
   },
-  openGraph: { title, description, url: absoluteUrl(ICO_PT_PATH), locale: "pt_BR" },
+  openGraph: { images: [socialImage], title, description, url: absoluteUrl(ICO_PT_PATH), locale: "pt_BR" },
 };
 
 export default function PortugueseFavicon() {

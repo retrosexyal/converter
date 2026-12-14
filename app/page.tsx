@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import UploadForm from "@/components/UploadForm";
 import YandexAdSlot from "@/components/YandexAdSlot";
 import ToolLinks from "@/components/ToolLinks";
-import { absoluteUrl, SITE_URL } from "@/lib/seo";
+import { absoluteUrl, SITE_URL, socialImage } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     canonical: absoluteUrl("/"),
   },
   openGraph: {
+    images: [socialImage],
     title: "FormatKit - Online Image Converter",
     description:
       "Browser-based image conversion with quality settings, batch downloads and no registration. Some formats require browser support.",

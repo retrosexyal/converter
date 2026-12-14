@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import ImageResizer from "@/components/ImageResizer";
 import ImageMeasurements from "@/components/ImageMeasurements";
 import { DICTIONARY, type Locale } from "@/dictionary";
-import { absoluteUrl, alternateLanguages } from "@/lib/seo";
+import { absoluteUrl, alternateLanguages, socialImage } from "@/lib/seo";
 import { RESIZE_PRESETS, resizeCopy, resizeLabel } from "@/lib/resizePresets";
 
 const locales = Object.keys(DICTIONARY);
@@ -33,8 +33,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: { absolute: `${title} · FormatKit` },
     description,
-    openGraph: { title, description, url: url(language), type: "website" },
-    twitter: { title, description, card: "summary" },
+    openGraph: { images: [socialImage], title, description, url: url(language), type: "website" },
+    twitter: { title, description, card: "summary_large_image", images: [socialImage] },
     alternates: { canonical: url(language), languages: alternateLanguages(locales, url) },
   };
 }

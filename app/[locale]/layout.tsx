@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Link from "next/link";
 import { DICTIONARY, type Locale } from "@/dictionary";
 import { notFound } from "next/navigation";
-import { absoluteUrl, alternateLanguages, SITE_URL } from "@/lib/seo";
+import { absoluteUrl, alternateLanguages, SITE_URL, socialImage } from "@/lib/seo";
 
 const locales = Object.keys(DICTIONARY);
 
@@ -29,10 +29,8 @@ export async function generateMetadata({
     },
     description: dict.layout.description,
     applicationName: dict.layout.applicationName,
-    icons: {
-      icon: "/favicon.svg",
-    },
     openGraph: {
+      images: [socialImage],
       title: dict.layout.ogTitle,
       description: dict.layout.ogDescription,
       type: "website",
@@ -44,6 +42,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      images: [socialImage],
       title: dict.layout.twitterTitle,
       description: dict.layout.twitterDescription,
     },

@@ -1,3 +1,10 @@
+export const socialImage = {
+  url: "/formatkit-og.jpg",
+  width: 1200,
+  height: 630,
+  alt: "FormatKit — JPG, PNG, WebP, PDF",
+};
+
 export const DEFAULT_SITE_URL = "https://www.formatkit.top";
 
 function normalizeSiteUrl(value: string | undefined) {
