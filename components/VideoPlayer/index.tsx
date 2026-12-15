@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { player } from "@/lib/player";
 
-export default function VideoPlayer({ locale }: { locale: keyof typeof player }) {
+export default function VideoPlayer({ locale, title, intro }: {
+  locale: keyof typeof player;
+  title?: string;
+  intro?: string;
+}) {
   const t = player[locale];
   const [file, setFile] = useState<File>();
   const [mode, setMode] = useState<"native" | "prepare" | "ready" | "error">("native");
@@ -61,8 +65,8 @@ export default function VideoPlayer({ locale }: { locale: keyof typeof player })
         e.preventDefault();
         if (e.dataTransfer.files.length) select(e.dataTransfer.files[0]);
       }}>
-      <h1 className="text-3xl font-semibold">{t.title}</h1>
-      <p>{t.intro}</p>
+      <h1 className="text-3xl font-semibold">{title ?? t.title}</h1>
+      <p>{intro ?? t.intro}</p>
       <label className={`flex cursor-pointer flex-wrap items-center justify-center gap-3 rounded-xl border-2 border-dashed focus-within:ring-2 ${file ? "p-3" : "py-20"}`}>
         <input type="file" className="sr-only" accept="video/*,.mov,.mkv,.avi"
           onChange={e => {

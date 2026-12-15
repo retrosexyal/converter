@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import VideoPlayer from "@/components/VideoPlayer";
+import PlayerGuides from "@/components/PlayerGuides";
 import { player } from "@/lib/player";
 import { absoluteUrl, alternateLanguages } from "@/lib/seo";
 
@@ -28,5 +29,9 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function PlayerPage(props: Props) {
-  return <VideoPlayer locale={await getLocale(props)} />;
+  const locale = await getLocale(props);
+  return <>
+    <VideoPlayer locale={locale} />
+    {locale === "ru" && <PlayerGuides />}
+  </>;
 }

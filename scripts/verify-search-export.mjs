@@ -36,6 +36,27 @@ for (const url of urls) {
   }
 }
 
+const guides = urls.filter(url => url.pathname.startsWith("/ru/player/"));
+if (guides.length !== 10) failures.push(`Expected 10 player guides, found ${guides.length}`);
+const hub = fs.readFileSync(exportedFile(new URL("/ru/player", origin)), "utf8");
+const titles = new Set();
+const descriptions = new Set();
+for (const url of guides) {
+  const file = exportedFile(url);
+  if (!file) continue;
+  const html = fs.readFileSync(file, "utf8");
+  if (!hub.includes(`href="${url.pathname}"`)) failures.push(`Missing player link: ${url.pathname}`);
+  if (!/<input[^>]+type="file"[^>]+accept="video\//.test(html) &&
+      !/<input[^>]+accept="video\/[^>]+type="file"/.test(html)) {
+    failures.push(`Missing video picker: ${url.pathname}`);
+  }
+  titles.add(html.match(/<title>([^<]+)<\/title>/)?.[1]);
+  descriptions.add(html.match(/name="description" content="([^"]+)"/)?.[1]);
+}
+if (titles.size !== guides.length || descriptions.size !== guides.length) {
+  failures.push("Duplicate player guide titles or descriptions");
+}
+
 for (const slug of ["favicon-generator", "image-to-ico", "webp-to-png"]) {
   const url = new URL(`/en/${slug}`, origin);
   const file = exportedFile(url);

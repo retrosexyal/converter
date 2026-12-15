@@ -1,5 +1,6 @@
 import { icoPath, ICO_LOCALES, ICO_PT_PATH, LOCAL_TOOL_SLUGS } from "@/lib/localTools";
 import { RESIZE_PRESETS } from "@/lib/resizePresets";
+import { playerGuides } from "@/lib/playerGuides";
 import type { MetadataRoute } from "next";
 import { DICTIONARY } from "@/dictionary";
 import { alternateLanguages, SITE_URL } from "@/lib/seo";
@@ -23,6 +24,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly",
     priority: 1,
   });
+
+  const playerUpdated = new Date("2026-12-15T00:00:00.000Z");
+  for (const { slug } of playerGuides) {
+    routes.push({ url: `${siteUrl}/ru/player/${slug}`, lastModified: playerUpdated });
+  }
 
   for (const locale of locales) {
     routes.push({
@@ -60,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
     routes.push({
       url: `${siteUrl}/${locale}/player`,
-      lastModified,
+      lastModified: locale === "ru" ? playerUpdated : lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
       alternates: {
